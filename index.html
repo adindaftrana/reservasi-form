@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservasi - Family N' Kids Dental Care</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafd;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: auto;
+            border-top: 8px solid #7FA4CD;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+            color: #34495e;
+            font-size: 14px;
+        }
+        input[type="text"], input[type="date"], input[type="time"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        textarea {
+            resize: vertical;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #7FA4CD;
+            box-shadow: 0 0 5px rgba(127, 164, 205, 0.3);
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+        .radio-group label {
+            margin-top: 0;
+            font-weight: normal;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .optional {
+            color: #95a5a6;
+            font-weight: normal;
+            font-size: 12px;
+        }
+        button {
+            width: 100%;
+            background-color: #7FA4CD;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-top: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #6a8cb2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Family N' Kids Dental Care</h2>
+    <p class="subtitle">Formulir Reservasi Pasien</p>
+
+    <form id="reservasiForm">
+        <!-- Informasi Pasien -->
+        <label for="namaPasien">Nama Lengkap Pasien</label>
+        <input type="text" id="namaPasien" placeholder="Masukkan nama lengkap" required>
+
+        <label for="usiaPasien">Usia Pasien</label>
+        <input type="text" id="usiaPasien" placeholder="Contoh: 8 Tahun / 25 Tahun" required>
+
+        <!-- Status Pasien -->
+        <label>Status Pasien</label>
+        <div class="radio-group">
+            <label><input type="radio" name="statusPasien" value="Pasien Baru" required> Pasien Baru</label>
+            <label><input type="radio" name="statusPasien" value="Pasien Lama"> Pasien Lama</label>
+        </div>
+
+        <!-- Keluhan Pasien (Baru Ditambahkan) -->
+        <label for="keluhan">Keluhan Pasien</label>
+        <textarea id="keluhan" rows="3" placeholder="Jelaskan keluhan pada gigi Anda dengan singkat (Contoh: Gigi ngilu saat minum dingin, dsb)" required></textarea>
+
+        <!-- Pilihan Tindakan -->
+        <label for="tindakan">Rencana Tindakan <span class="optional">(Pilih jika sudah tahu)</span></label>
+        <select id="tindakan" required>
+            <option value="" disabled selected>Pilih tindakan yang diinginkan</option>
+            <option value="Konsultasi Gigi">Hanya Konsultasi / Belum Tahu</option>
+            <option value="Scaling (Pembersihan Karang Gigi)">Scaling (Pembersihan Karang Gigi)</option>
+            <option value="Penambalan Gigi">Penambalan Gigi</option>
+            <option value="Pencabutan Gigi">Pencabutan Gigi</option>
+            <option value="Perawatan Saluran Akar">Perawatan Saluran Akar</option>
+            <option value="Kawat Gigi (Ortodonti)">Kawat Gigi (Ortodonti)</option>
+            <option value="Perawatan Gigi Anak">Perawatan Gigi Anak</option>
+        </select>
+
+        <!-- Pilihan Dokter -->
+        <label for="dokter">Pilihan Dokter Gigi & Jadwal</label>
+        <select id="dokter" required>
+            <option value="" disabled selected>Pilih dokter gigi</option>
+            <option value="drg. Dewi Anggreani Bibi, Sp.KGA (18.00 - 21.00)">drg. Dewi Anggreani Bibi, Sp.KGA (18.00 - 21.00)</option>
+            <option value="drg. Adinda Ayu Fitriana (15.00 - 21.00)">drg. Adinda Ayu Fitriana (15.00 - 21.00)</option>
+        </select>
+
+        <!-- Tanggal Kedatangan -->
+        <label for="tanggal">Rencana Tanggal Kedatangan</label>
+        <input type="date" id="tanggal" required>
+
+        <!-- Waktu Kedatangan -->
+        <label for="waktu">Pilihan Waktu Kedatangan</label>
+        <input type="time" id="waktu" required>
+
+        <!-- Alternatif Tanggal -->
+        <label for="tanggalAlternatif">Alternatif Tanggal Lain <span class="optional">(Opsional)</span></label>
+        <input type="date" id="tanggalAlternatif">
+
+        <!-- Submit Button -->
+        <button type="submit">Kirim Reservasi via WhatsApp</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById("reservasiForm").addEventListener("submit", function(event) {
+        event.preventDefault(); 
+
+        // Mengambil nilai dari form
+        const nama = document.getElementById("namaPasien").value;
+        const usia = document.getElementById("usiaPasien").value;
+        const status = document.querySelector('input[name="statusPasien"]:checked').value;
+        const keluhan = document.getElementById("keluhan").value; // Nilai Keluhan
+        const tindakan = document.getElementById("tindakan").value;
+        const dokter = document.getElementById("dokter").value;
+        
+        // Format Tanggal
+        const rawTanggal = document.getElementById("tanggal").value;
+        const tanggalArr = rawTanggal.split('-');
+        const tanggal = `${tanggalArr[2]}/${tanggalArr[1]}/${tanggalArr[0]}`;
+        
+        const waktu = document.getElementById("waktu").value;
+        
+        // Alternatif Tanggal
+        const rawTanggalAlt = document.getElementById("tanggalAlternatif").value;
+        let tanggalAlternatif = "-";
+        if (rawTanggalAlt) {
+            const altArr = rawTanggalAlt.split('-');
+            tanggalAlternatif = `${altArr[2]}/${altArr[1]}/${altArr[0]}`;
+        }
+
+        // Nomor WhatsApp Tujuan
+        const nomorWA = "6282135063616";
+
+        // Menyusun Pesan
+        const pesan = `Halo *Family N' Kids Dental Care*, saya ingin melakukan reservasi dengan detail sebagai berikut:%0A%0A` +
+                      `*Data Pasien*%0A` +
+                      `- Nama Lengkap: ${nama}%0A` +
+                      `- Usia: ${usia}%0A` +
+                      `- Status: ${status}%0A%0A` +
+                      `*Detail Perawatan*%0A` +
+                      `- Keluhan: ${keluhan}%0A` +
+                      `- Rencana Tindakan: ${tindakan}%0A` +
+                      `- Dokter Pilihan: ${dokter}%0A%0A` +
+                      `*Waktu Kunjungan*%0A` +
+                      `- Tanggal: ${tanggal}%0A` +
+                      `- Jam Kedatangan: ${waktu} WIB%0A` +
+                      `- Tanggal Alternatif: ${tanggalAlternatif}%0A%0A` +
+                      `Mohon konfirmasi untuk ketersediaan jadwalnya. Terima kasih.`;
+
+        // Membuka link WhatsApp
+        const urlWA = `https://wa.me/${nomorWA}?text=${pesan}`;
+        window.open(urlWA, "_blank");
+    });
+</script>
+
+</body>
+</html>
